@@ -34,6 +34,9 @@
     <Filter Include="src\mesh">
       <UniqueIdentifier>{92bd3e08-6009-4f9d-beca-129092eab704}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\lighting">
+      <UniqueIdentifier>{A1B2C3D4-0001-0000-0000-000000000007}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -61,6 +64,9 @@
       <Filter>src\math</Filter>
     </ClInclude>
     <ClInclude Include="src\view\Camera.h">
+      <Filter>src\view</Filter>
+    </ClInclude>
+    <ClInclude Include="src\view\CameraController.h">
       <Filter>src\view</Filter>
     </ClInclude>
     <ClInclude Include="src\view\ViewPipeline.h">
@@ -96,12 +102,33 @@
     <ClInclude Include="src\mesh\PLGLoader.h">
       <Filter>src\mesh</Filter>
     </ClInclude>
+    <ClInclude Include="src\mesh\OBJLoader.h">
+      <Filter>src\mesh</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lighting\Light.h">
+      <Filter>src\lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lighting\Material.h">
+      <Filter>src\lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="src\lighting\LightingStage.h">
+      <Filter>src\lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mesh\Texture.h">
+      <Filter>src\mesh</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mesh\TextureLoader.h">
+      <Filter>src\mesh</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="ViewPipe.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="src\view\ViewPipeline.cpp">
+      <Filter>src\view</Filter>
+    </ClCompile>
+    <ClCompile Include="src\view\CameraController.cpp">
       <Filter>src\view</Filter>
     </ClCompile>
     <ClCompile Include="src\view\MeshPipeline.cpp">
@@ -123,6 +150,21 @@
       <Filter>src\demo</Filter>
     </ClCompile>
     <ClCompile Include="src\mesh\PLGLoader.cpp">
+      <Filter>src\mesh</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mesh\OBJLoader.cpp">
+      <Filter>src\mesh</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lighting\Light.cpp">
+      <Filter>src\lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lighting\Material.cpp">
+      <Filter>src\lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lighting\LightingStage.cpp">
+      <Filter>src\lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mesh\TextureLoader.cpp">
       <Filter>src\mesh</Filter>
     </ClCompile>
   </ItemGroup>

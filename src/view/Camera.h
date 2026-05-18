@@ -22,4 +22,8 @@ struct Camera {
     // --- UVN model ---
     Vec3 target  = { 0.f, 0.f, 0.f };
     Vec3 worldUp = { 0.f, 1.f, 0.f };
+
+    // --- Orthographic ---
+    bool  orthographic = false;
+    float orthoSize    = 50.f;  // half-height of ortho viewport in world units
 };

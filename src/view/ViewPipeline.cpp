@@ -11,7 +11,13 @@ void ViewPipeline::build(const Camera& cam, int screenW, int screenH) {
 
     // --- projection matrix ---
     float aspect = (screenH > 0) ? static_cast<float>(screenW) / screenH : 1.f;
-    proj = MathUtil::perspectiveLH(MathUtil::toRad(cam.fovY), aspect, cam.nearZ, cam.farZ);
+    if (cam.orthographic) {
+        float h = cam.orthoSize;
+        float w = h * aspect;
+        proj = MathUtil::orthoLH(w * 2.f, h * 2.f, cam.nearZ, cam.farZ);
+    } else {
+        proj = MathUtil::perspectiveLH(MathUtil::toRad(cam.fovY), aspect, cam.nearZ, cam.farZ);
+    }
 
     // --- derived quantities for the mesh pipeline ---
     nearZ      = cam.nearZ;
@@ -20,8 +26,13 @@ void ViewPipeline::build(const Camera& cam, int screenW, int screenH) {
     vpH        = static_cast<float>(screenH);
     viewplaneW = 2.f;
     viewplaneH = 2.f / aspect;
-    viewDist   = 0.5f * viewplaneW / tanf(MathUtil::toRad(cam.fovY) * 0.5f);
-    viewDistH  = viewDist / aspect;   // focal length measured in units where viewplaneW = 2
+    if (cam.orthographic) {
+        viewDist  = 1.f;   // ortho: treat focal lengths as 1 (no perspective divide)
+        viewDistH = 1.f;
+    } else {
+        viewDist  = 0.5f * viewplaneW / tanf(MathUtil::toRad(cam.fovY) * 0.5f);
+        viewDistH = viewDist / aspect;
+    }
 }
 
 bool ViewPipeline::worldToScreen(const Vec3& world, int screenW, int screenH, Vec2& outScreen) const {

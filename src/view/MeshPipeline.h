@@ -18,9 +18,13 @@
 //   ModernClipNDC       : cameraToScreenNDC  (single step via projection matrix)
 namespace MeshPipeline {
 
-// Stage 1: transform local vertices to world space by adding worldPos.
+// Stage 1a: transform local vertices to world space by simple translation.
 // Also resets frame (resizes buffers, sets all triangles visible, culled=false).
 void localToWorld(const Mesh& mesh, const Vec3& worldPos, MeshFrame& frame);
+
+// Stage 1b: transform local vertices via a full TRS world matrix (rotation + scale + translate).
+// Vertex normals are transformed with the rotation part of worldMat (no translate).
+void localToWorldMat(const Mesh& mesh, const Mat4& worldMat, MeshFrame& frame);
 
 // Stage 2: transform world vertices to camera space using the view matrix.
 // Reads frame.worldVerts, writes frame.cameraVerts.
@@ -64,7 +68,30 @@ void cameraToScreenNDC(const Mesh& mesh, MeshFrame& frame, const ViewPipeline& v
 //   ModernClipNDC       -> cameraToScreenNDC
 void projectToScreen(const Mesh& mesh, MeshFrame& frame, const ViewPipeline& vp);
 
-// Stage 6: draw visible triangles as wireframe using each Triangle's color field.
+// Stage 6a: draw visible triangles as wireframe using each Triangle's color field.
 void drawWireframe(RasterBuffer& buf, const Mesh& mesh, const MeshFrame& frame);
+
+// Stage 6b: draw visible triangles as filled, solid-shaded polygons with depth test.
+// Uses frame.litColors[i] when available; falls back to Triangle::color otherwise.
+void drawFlat(RasterBuffer& buf, const Mesh& mesh, const MeshFrame& frame);
+
+// Stage 6c: Gouraud-shaded draw. Reads per-vertex colors from frame.vertLitColors[]
+// and linearly interpolates them across each triangle with depth testing.
+void drawGouraud(RasterBuffer& buf, const Mesh& mesh, const MeshFrame& frame);
+
+// Stage 6d: textured + Gouraud-lit draw.
+// For each triangle: if Triangle::texId2 is valid, calls drawTriangleMultiTextured;
+// else if Triangle::texId is valid, calls drawTriangleTextured with perspective-correct UV;
+// else falls back to plain Gouraud shading.
+void drawTextured(RasterBuffer& buf, const Mesh& mesh, const MeshFrame& frame);
+
+// Stage 6e: alpha-blended pass (transparent objects).
+// Sorts visible triangles back-to-front by camera-space centroid Z (painter's algorithm),
+// then renders each with drawTriangleAlphaBlend (no z-write).
+void drawAlphaPass(RasterBuffer& buf, const Mesh& mesh, const MeshFrame& frame, float objAlpha);
+
+// Stage 6f: wireframe selection highlight drawn on top of solid geometry.
+void drawSelectionHighlight(RasterBuffer& buf, const Mesh& mesh, const MeshFrame& frame,
+                            uint32_t color = 0xFFFFAA00);
 
 } // namespace MeshPipeline

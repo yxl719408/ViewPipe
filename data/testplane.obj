@@ -1,0 +1,18 @@
+# Textured ground plane — ViewPipe texture pipeline test
+# CW winding (left-hand coords), normal = +Y, visible from above.
+mtllib testplane.mtl
+
+v -25.0  0.5 -25.0
+v  25.0  0.5 -25.0
+v  25.0  0.5  25.0
+v -25.0  0.5  25.0
+
+vt 0.0 0.0
+vt 1.0 0.0
+vt 1.0 1.0
+vt 0.0 1.0
+
+usemtl checker
+
+f 1/1 3/3 2/2
+f 1/1 4/4 3/3
